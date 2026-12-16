@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Italianno&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.png" type="image/png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
-<script src="invite.js" defer></script>
+<script src="invite.js?v=2" defer></script>
 </head>
 <body>
 
@@ -42,6 +42,7 @@
 
   <!-- 2. Hello / headline -->
   <section class="hello" id="hello">
+    <div class="hello-grid">
     <div class="hello-inner reveal">
       <p class="kicker">Save our dates</p>
       <h2 class="hello-names">Abhishek<span class="amp">&amp;</span>Riya</h2>
@@ -54,8 +55,11 @@
       <p class="hello-meta">January 2027 · Aayush Resort, Panvel</p>
       <a class="btn btn-gold" href="#celebrations">See the celebrations</a>
     </div>
+    <figure class="hello-photo reveal" aria-hidden="true"><img src="assets/couple-3.webp" alt="" loading="lazy"></figure>
+    </div>
   </section>
 
+  <div class="duo">
   <!-- 3. Invitation card (cream paper) -->
   <section class="card-section" aria-labelledby="invite-title">
     <article class="paper reveal">
@@ -95,6 +99,7 @@
     </div>
     <p id="reveal-status" class="sr-only" role="status"></p>
   </section>
+  </div>
 
   <!-- 5. Our story: polaroids -->
   <section class="story" id="story">
