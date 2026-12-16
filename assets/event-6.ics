@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Abhishek and Riya//EN
+BEGIN:VEVENT
+UID:event-6@abhishek-and-riya
+DTSTAMP:20261215T042756Z
+DTSTART:20270124T033000Z
+DTEND:20270124T083000Z
+SUMMARY:The Wedding · Abhishek & Riya
+DESCRIPTION:Pheras\, Promises & Forever\nDress Code: Traditional Indian Elegance
+LOCATION:Aayush Resort\, Panvel Bypass Rd\, Shedung\, Maharashtra 410221
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Abhishek and Riya//EN
+BEGIN:VEVENT
+UID:event-2@abhishek-and-riya
+DTSTAMP:20261215T042756Z
+DTSTART:20270122T140000Z
+DTEND:20270122T170000Z
+SUMMARY:Garba Night · Abhishek & Riya
+DESCRIPTION:Mirror\, Masti & Garba\nDress Code: Abla Work (Mirror-work)
+LOCATION:Aayush Resort\, Panvel Bypass Rd\, Shedung\, Maharashtra 410221
+END:VEVENT
+END:VCALENDAR
