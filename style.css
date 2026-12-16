@@ -100,6 +100,7 @@ h2, h3 { margin: 0; font-weight: 400; }
 .temple-welcome h1 { font: 400 clamp(4rem, 14vw, 6rem)/1 var(--script); display: flex; flex-direction: column; color: var(--gold); margin: 0 0 18px; }
 .temple-welcome small { font: italic 1.5rem var(--serif); }
 .is-lit .temple-welcome { opacity: 1; transform: none; }
+.temple-welcome > span { display: inline-block; font-weight: 600; font-size: .8rem; letter-spacing: .24em; color: var(--gold); background: #081120c7; border: 1px solid #e2c78f66; border-radius: 999px; padding: 9px 18px 9px 22px; backdrop-filter: blur(6px); text-shadow: none; box-shadow: 0 6px 20px -6px #000; }
 .light-diyas { position: absolute; inset: 0; z-index: 3; display: flex; align-items: flex-end; justify-content: center; border: 0; background: transparent; padding: 0 20px 64px; }
 .light-diyas span { font: 500 .8rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #241c0e; background: var(--gold-grad); border-radius: 999px; padding: 14px 26px; box-shadow: 0 0 0 6px #e2c78f26, 0 0 40px #e2c78f55; animation: pulse 2.4s ease-in-out infinite; }
 .light-diyas.dismissed { opacity: 0; pointer-events: none; transition: opacity .6s; }
