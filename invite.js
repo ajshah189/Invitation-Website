@@ -8,7 +8,7 @@ const celebrations = [
   { name: "After Hours", day: 24, time: "Time to be announced", tagline: "Lights, Camera & Celebration", dress: "Casuals" }
 ];
 const weekday = day => ["Friday", "Saturday", "Sunday"][day - 22];
-const eventImage = n => n === 7 ? 'assets/event-7.svg' : `assets/event-${n}.webp`;
+const eventImage = n => `assets/event-${n}.webp`;
 
 function celebrateDate() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
