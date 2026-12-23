@@ -165,6 +165,7 @@ h2, h3 { margin: 0; font-weight: 400; }
 .polaroids figure { flex: 0 0 min(72%, 300px); margin: 0; scroll-snap-align: center; background: #fdfaf3; padding: 10px 10px 0; border-radius: 3px; box-shadow: 0 20px 40px -18px #000; rotate: -2.5deg; transition: rotate .4s, transform .4s; }
 .polaroids figure:nth-child(even) { rotate: 2deg; }
 .polaroids figure:hover { rotate: 0deg; transform: translateY(-6px); }
+.song-player > img { object-fit: cover; object-position: center 25%; }
 .polaroids img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 35%; }
 .polaroids figcaption { font: 2rem/1 var(--script); color: #2a3150; text-align: center; padding: 14px 6px 16px; }
 .swipe-note { text-align: center; font: 500 .7rem var(--caps); letter-spacing: .3em; color: var(--muted); margin: 0; }
@@ -257,6 +258,7 @@ footer { text-align: center; padding: 40px 20px 130px; }
   .polaroids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 30px; overflow: visible; max-width: 980px; margin: 0 auto; padding: 20px 40px 10px; }
   .polaroids figure { flex: none; width: auto; }
   .swipe-note { display: none; }
+  .phone-only { display: none; }
 }
 
 /* ---------- Desktop ---------- */
