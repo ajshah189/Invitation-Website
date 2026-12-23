@@ -1,0 +1,199 @@
+const celebrations = [
+  {
+    "name": "The Reception",
+    "date": "Tuesday, 26 January 2027",
+    "time": "10:30 AM onwards",
+    "tagline": "Smiles, Blessings &amp; Togetherness",
+    "dress": "",
+    "image": "assets/couple-1.webp",
+    "ics": "assets/event-8.ics"
+  }
+];
+
+function celebrateDate() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const fireworks = document.createElement('div');
+  fireworks.className = 'fireworks';
+  fireworks.setAttribute('aria-hidden', 'true');
+  for (let burst = 0; burst < 5; burst++) {
+    const originX = 15 + Math.random() * 70;
+    const originY = 16 + Math.random() * 55;
+    for (let index = 0; index < 28; index++) {
+      const spark = document.createElement('i');
+      const angle = index / 28 * Math.PI * 2;
+      const distance = 65 + Math.random() * 105;
+      spark.style.cssText = `left:${originX}%;top:${originY}%;--x:${Math.cos(angle) * distance}px;--y:${Math.sin(angle) * distance}px;--delay:${burst * .32}s;--spark:${['#ffe3a0','#ffafcb','#acf0ff'][burst % 3]}`;
+      fireworks.append(spark);
+    }
+  }
+  document.body.append(fireworks);
+  setTimeout(() => fireworks.remove(), 3500);
+}
+
+const countdown = ['days', 'hours', 'minutes', 'seconds'].map(id => document.getElementById(id));
+const reception = Date.parse('2027-01-26T10:30:00+05:30');
+function updateCountdown() {
+  const seconds = Math.max(0, Math.floor((reception - Date.now()) / 1000));
+  const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60];
+  countdown.forEach((element, index) => { element.textContent = String(values[index]).padStart(2, '0'); });
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+document.querySelector('#events').innerHTML = celebrations.map(event => `
+  <article class="event reveal">
+    <img class="event-image" src="${event.image}" alt="Abhishek and Riya, ${event.name}" loading="lazy" width="360" height="420">
+    <div class="event-copy">
+      <span class="event-day">${event.date}</span>
+      <time>${event.time}</time>
+      <h3>${event.name}</h3>
+      <p class="event-tagline">${event.tagline}</p>
+      ${event.dress ? `<p class="event-dress">Dress Code : ${event.dress}</p>` : ''}
+      <a href="${event.ics}" download>Add to calendar</a>
+    </div>
+  </article>`).join('');
+
+const revealItems = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      revealObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  revealItems.forEach(item => revealObserver.observe(item));
+} else {
+  revealItems.forEach(item => item.classList.add('in'));
+}
+
+const topbar = document.querySelector('#topbar');
+const introSection = document.querySelector('.temple-intro');
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => topbar.classList.toggle('show', !entry.isIntersecting), { threshold: .05 }).observe(introSection);
+  const navLinks = [...topbar.querySelectorAll('.topbar-links a')];
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach(link => link.classList.toggle('active', link.hash === '#' + entry.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  navLinks.forEach(link => navObserver.observe(document.querySelector(link.hash)));
+} else {
+  topbar.classList.add('show');
+}
+
+const music = document.querySelector('#music');
+const musicLabel = document.querySelector('#music-label');
+const audio = document.querySelector('#background-music');
+audio.volume = .45;
+function updateMusicControl() {
+  musicLabel.textContent = audio.paused ? 'Play music' : 'Pause music';
+  music.setAttribute('aria-pressed', String(!audio.paused));
+}
+async function startMusic() {
+  try {
+    await audio.play();
+  } catch {
+    // Browsers may require a visitor interaction before audible playback.
+  }
+  updateMusicControl();
+}
+function startMusicOnInteraction(event) {
+  if (music.contains(event.target) || event.target.closest('.song-player')) return;
+  startMusic();
+}
+function removeMusicFallback() {
+  document.removeEventListener('pointerdown', startMusicOnInteraction);
+  document.removeEventListener('keydown', startMusicOnInteraction);
+}
+audio.addEventListener('play', () => {
+  updateMusicControl();
+  removeMusicFallback();
+});
+audio.addEventListener('pause', updateMusicControl);
+document.addEventListener('pointerdown', startMusicOnInteraction);
+document.addEventListener('keydown', startMusicOnInteraction);
+music.addEventListener('click', () => {
+  if (audio.paused) {
+    startMusic();
+  } else {
+    audio.pause();
+  }
+});
+startMusic();
+
+const templeIntro = document.querySelector('.temple-intro');
+const lightDiyas = document.querySelector('#light-diyas');
+const lightingStatus = document.querySelector('#lighting-status');
+const diyaVideo = document.querySelector('#diya-video');
+let templeStarted = false;
+let templeFinished = false;
+function showVideoRetry() {
+  if (templeFinished) return;
+  templeStarted = false;
+  templeIntro.dataset.state = 'unlit';
+  templeIntro.classList.remove('is-lighting');
+  lightDiyas.disabled = false;
+  lightDiyas.classList.remove('dismissed');
+  lightDiyas.querySelector('span').textContent = 'Tap to play the diya lighting';
+  lightingStatus.textContent = 'The video could not play. Tap to try again.';
+}
+async function lightTemple() {
+  if (templeStarted || templeFinished) return;
+  templeStarted = true;
+  lightDiyas.disabled = true;
+  diyaVideo.muted = true;
+  // Start playback within the tap event so mobile browsers accept it.
+  const playback = diyaVideo.play();
+  startMusic();
+  try {
+    await playback;
+    templeIntro.dataset.state = 'lighting';
+    templeIntro.classList.add('is-lighting');
+    lightDiyas.classList.add('dismissed');
+    lightingStatus.textContent = 'The diya lighting video is playing.';
+  } catch {
+    showVideoRetry();
+  }
+}
+diyaVideo.addEventListener('ended', () => {
+  if (templeFinished) return;
+  templeFinished = true;
+  templeIntro.dataset.state = 'lit';
+  templeIntro.classList.add('is-lit');
+  lightingStatus.textContent = 'The temple is illuminated. Welcome to the wedding reception of Abhishek and Riya.';
+  celebrateDate();
+});
+diyaVideo.addEventListener('error', showVideoRetry);
+lightDiyas.addEventListener('click', lightTemple);
+
+const songToggle = document.querySelector('#song-toggle');
+const songProgress = document.querySelector('#song-progress');
+function formatSongTime(seconds) {
+  if (!Number.isFinite(seconds)) return '0:00';
+  return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+}
+function updateSongPlayer() {
+  songToggle.textContent = audio.paused ? '▶' : 'Ⅱ';
+  songToggle.setAttribute('aria-label', audio.paused ? 'Play Kudmayi' : 'Pause Kudmayi');
+  songToggle.setAttribute('aria-pressed', String(!audio.paused));
+  document.querySelector('#song-time').textContent = formatSongTime(audio.currentTime);
+  document.querySelector('#song-duration').textContent = formatSongTime(audio.duration);
+  songProgress.value = Number.isFinite(audio.duration) && audio.duration > 0
+    ? audio.currentTime / audio.duration * 100
+    : 0;
+}
+songToggle.addEventListener('click', () => {
+  if (audio.paused) startMusic();
+  else audio.pause();
+});
+songProgress.addEventListener('input', () => {
+  if (Number.isFinite(audio.duration)) audio.currentTime = Number(songProgress.value) / 100 * audio.duration;
+});
+audio.addEventListener('loadedmetadata', updateSongPlayer);
+audio.addEventListener('timeupdate', updateSongPlayer);
+audio.addEventListener('play', updateSongPlayer);
+audio.addEventListener('pause', updateSongPlayer);
+updateSongPlayer();
