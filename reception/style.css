@@ -342,6 +342,13 @@ footer { text-align: center; padding: 40px 20px 130px; }
 /* Reception venue without a photo */
 .venue-plain { width: min(100% - 40px, 760px); }
 .venue-frame { padding: 54px 24px 50px; border: 1px solid #e2c78f60; outline: 1px solid #e2c78f30; outline-offset: -10px; border-radius: 24px; background: radial-gradient(80% 90% at 50% 0%, #24346a 0%, var(--navy-2) 75%); box-shadow: var(--shadow); }
-.venue-plain-head h2 { font: 500 clamp(1.75rem, 7.6vw, 3.2rem)/1.15 var(--caps); letter-spacing: .1em; text-transform: uppercase; color: var(--cream); }
+.venue-plain-head h2 { font: 500 clamp(2rem, 9vw, 3.4rem)/1.1 var(--caps); letter-spacing: .14em; text-transform: uppercase; color: var(--cream); }
 .venue-plain-head > p:last-child { font: italic 1.3rem var(--serif); color: var(--gold); margin: 10px 0 18px; }
 .venue-frame .venue-address { color: var(--cream); }
+@media (min-width: 1000px) {
+  /* same size and text layout as the resort photo */
+  .venue-plain { width: 100%; max-width: 1200px; padding: 60px 48px 40px; }
+  .venue-frame { aspect-ratio: 21 / 9; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 0 64px; text-align: left; border-radius: 28px; border-color: #e2c78f40; background: url(assets/ar-logo.webp) right 110px center / auto 72% no-repeat, radial-gradient(70% 110% at 75% 50%, #2a3c78 0%, var(--navy-2) 75%); }
+  .venue-plain-head { max-width: 480px; }
+  .venue-plain-head h2 { font-size: 3.6rem; }
+}
