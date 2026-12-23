@@ -9,15 +9,6 @@ const celebrations = [
     "ics": "assets/event-6.ics"
   },
   {
-    "name": "After Hours",
-    "date": "Sunday, 24 January 2027",
-    "time": "Time to be announced",
-    "tagline": "Lights, Camera &amp; Celebration",
-    "dress": "Casuals",
-    "image": "assets/event-7.webp",
-    "ics": "assets/event-7.ics"
-  },
-  {
     "name": "The Reception",
     "date": "Tuesday, 26 January 2027",
     "time": "10:30 AM onwards",
