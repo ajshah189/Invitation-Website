@@ -4,154 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d1528">
-<title>Abhishek &amp; Riya · 22–24 January 2027</title>
-<meta name="description" content="Abhishek and Riya are getting married. Three days of celebration at Aayush Resort, Panvel, 22–24 January 2027.">
+<meta name="robots" content="noindex">
+<title>Abhishek &amp; Riya</title>
+<link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Italianno&display=swap" rel="stylesheet">
-<link rel="icon" href="assets/favicon.png" type="image/png">
-<link rel="stylesheet" href="style.css?v=4">
-<script>document.documentElement.classList.add('js')</script>
-<script src="invite.js?v=3" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Italianno&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 24px; text-align: center; color: #f7eedc; background: radial-gradient(70% 60% at 50% 40%, #1f2d58 0%, #0f1830 75%); font: italic 400 1.3rem/1.6 "Cormorant Garamond", Georgia, serif; }
+img { width: 130px; height: auto; margin: 0 auto 20px; display: block; }
+h1 { margin: 0; font: 400 clamp(4rem, 17vw, 7rem)/.95 "Italianno", cursive; color: #e2c78f; }
+h1 span { display: block; font: italic 400 2rem/1.2 "Cormorant Garamond", Georgia, serif; color: #f7eedc; }
+p { margin: 28px 0 0; }
+</style>
 </head>
 <body>
-
-<!-- Sticky navigation, shown after the intro -->
-<nav class="topbar" id="topbar" aria-label="Sections">
-  <a class="topbar-mark" href="#top" aria-label="Back to top">A<span>&amp;</span>R</a>
-  <div class="topbar-links">
-    <a href="#story">Us</a>
-    <a href="#celebrations">Events</a>
-    <a href="#venue">Venue</a>
-  </div>
-</nav>
-
-<!-- 1. Diya-lighting opening -->
-<header class="temple-intro" id="top" data-state="unlit">
-  <div class="temple-scene">
-    <video id="diya-video" class="diya-video" src="assets/diya-lighting.mp4" poster="assets/diya-poster.webp" preload="auto" muted playsinline aria-label="Diyas gradually lighting beside the temple"></video>
-  </div>
-  <div class="intro-invitation"><p>You're invited</p><span>Light the diyas to begin</span></div>
-  <div class="temple-welcome"><p>The wedding of</p><h1>Abhishek <small>&amp;</small> Riya</h1><span>22 · 23 · 24 January 2027</span></div>
-  <button class="light-diyas" id="light-diyas" type="button"><span>✦ Tap to light the diyas</span></button>
-  <p class="sr-only" id="lighting-status" role="status"></p>
-  <a class="intro-scroll" href="#hello">Begin <span aria-hidden="true">⌄</span></a>
-</header>
-
 <main>
-
-  <!-- 2. Hello / headline -->
-  <section class="hello" id="hello">
-    <div class="hello-grid">
-    <div class="hello-inner reveal">
-      <p class="kicker">Save our dates</p>
-      <h2 class="hello-names">Abhishek<span class="amp">&amp;</span>Riya</h2>
-      <p class="hello-line">are getting married, and it wouldn’t be<br>a celebration without you.</p>
-      <a class="btn btn-gold" href="#celebrations">See the celebrations</a>
-    </div>
-    <figure class="hello-photo reveal" aria-hidden="true"><img src="assets/couple-3.webp" alt="" loading="lazy"></figure>
-    </div>
-  </section>
-  <!-- 4. Scratch to reveal -->
-  <section class="section scratch-section reveal" aria-labelledby="date-title">
-    <p class="kicker">A little secret</p>
-    <h2 id="date-title" class="script-title">Scratch for the big day</h2>
-    <p class="hint">Rub each golden tile with your finger</p>
-    <div class="scratch-grid">
-      <div class="scratch-group"><div class="scratch-card"><span class="date-value" aria-hidden="true">24</span><canvas aria-hidden="true" width="180" height="230"></canvas><button class="scratch-access" aria-label="Reveal day">✦</button></div><span class="small-label">Day</span></div>
-      <div class="scratch-group"><div class="scratch-card"><span class="date-value" aria-hidden="true">Jan</span><canvas aria-hidden="true" width="180" height="230"></canvas><button class="scratch-access" aria-label="Reveal month">✦</button></div><span class="small-label">Month</span></div>
-      <div class="scratch-group"><div class="scratch-card"><span class="date-value" aria-hidden="true">2027</span><canvas aria-hidden="true" width="180" height="230"></canvas><button class="scratch-access" aria-label="Reveal year">✦</button></div><span class="small-label">Year</span></div>
-    </div>
-    <div class="date-details" hidden>
-      <p>It’s official, see you there!</p>
-      <a class="btn btn-ghost" href="assets/event-6.ics" download>Add the wedding to calendar</a>
-    </div>
-    <p id="reveal-status" class="sr-only" role="status"></p>
-  </section>
-
-  <!-- 5. Our story: polaroids -->
-  <section class="story" id="story">
-    <div class="section reveal">
-      <p class="kicker">Our story so far</p>
-      <h2 class="script-title">Little moments, big love</h2>
-    </div>
-    <div class="polaroids" tabindex="0" role="region" aria-label="Photos of Abhishek and Riya">
-      <figure><img src="assets/couple-1.webp" alt="Abhishek and Riya together" loading="lazy"><figcaption>our favourite place: together</figcaption></figure>
-      <figure><img src="assets/couple-2.webp" alt="Abhishek and Riya together" loading="lazy"><figcaption>little adventures</figcaption></figure>
-      <figure><img src="assets/couple-3.webp" alt="Abhishek and Riya together" loading="lazy"><figcaption>two hearts</figcaption></figure>
-      <figure><img src="assets/couple-4.webp" alt="Abhishek and Riya together" loading="lazy"><figcaption>every day, a new memory</figcaption></figure>
-      <figure><img src="assets/couple-5.webp" alt="Abhishek and Riya together" loading="lazy"><figcaption>love &amp; laughter</figcaption></figure>
-      <figure><img src="assets/couple-6.webp" alt="Abhishek and Riya together" loading="lazy"><figcaption>here’s to forever</figcaption></figure>
-    </div>
-    <p class="swipe-note" aria-hidden="true">← swipe →</p>
-  </section>
-
-  <!-- 6. Celebrations (layout from the original design) -->
-  <section class="section celebrations" id="celebrations">
-    <div class="reveal">
-      <p class="kicker">Three days · seven celebrations</p>
-      <h2 class="script-title">Let’s celebrate</h2>
-    </div>
-    <div id="events" class="timeline"></div>
-  </section>
-
-  <!-- 8. Countdown band -->
-  <section class="countdown-band" aria-labelledby="countdown-title">
-    <div class="countdown-inner reveal">
-      <p id="countdown-title" class="band-kicker">Until we say “I do”</p>
-      <div class="time" aria-label="Time until the wedding">
-        <div><strong id="days">—</strong><span>Days</span></div>
-        <div><strong id="hours">—</strong><span>Hours</span></div>
-        <div><strong id="minutes">—</strong><span>Mins</span></div>
-        <div><strong id="seconds">—</strong><span>Secs</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. Venue -->
-  <section class="venue" id="venue" aria-labelledby="venue-title">
-    <figure class="venue-hero">
-      <img src="assets/aayush-resort.webp" alt="Aayush Resort, a sandstone palace with a grand staircase, palms and pink flowering trees" width="1600" height="1280" loading="lazy">
-      <figcaption class="venue-overlay">
-        <p class="kicker">Where it all happens</p>
-        <h2 id="venue-title">Aayush Resort</h2>
-        <p>22–24 January 2027</p>
-      </figcaption>
-    </figure>
-    <div class="venue-body reveal">
-      <p class="venue-address">Between, Panvel Bypass Rd, Shedung,<br>Maharashtra 410221</p>
-      <a class="btn btn-gold" href="https://maps.app.goo.gl/4zWFUssJTUSpdRTy7" target="_blank" rel="noopener">Get directions</a>
-    </div>
-  </section>
-
-  <!-- 10. Song -->
-  <section class="section song reveal">
-    <p class="kicker">Now playing</p>
-    <div class="song-player">
-      <img src="assets/couple-1.webp" alt="" width="120" height="120">
-      <div class="song-info">
-        <h3>Kudmayi</h3>
-        <p>Rocky Aur Rani Kii Prem Kahaani</p>
-        <label class="sr-only" for="song-progress">Song playback position</label>
-        <input id="song-progress" type="range" min="0" max="100" value="0" step=".1">
-        <div class="song-times"><span id="song-time">0:00</span><span id="song-duration">—</span></div>
-      </div>
-      <button id="song-toggle" type="button" aria-label="Play Kudmayi" aria-pressed="false">▶</button>
-    </div>
-  </section>
-
+  <img src="/assets/ar-logo.webp" alt="" width="1000" height="910">
+  <h1>Abhishek <span>&amp;</span> Riya</h1>
+  <p>Please open the full link from your invitation message.</p>
 </main>
-
-<audio id="background-music" src="assets/kudmayi.mp3" autoplay loop preload="auto"></audio>
-
-<footer class="reveal">
-  <img class="footer-logo" src="assets/ar-logo.webp" alt="Abhishek and Riya wedding logo" width="1000" height="910" loading="lazy">
-  <p class="footer-kicker">With love, the Shah families</p>
-  <p class="footer-names">Abhishek <span>&amp;</span> Riya</p>
-  <p class="hashtag">#AbhiSeRiyaHamari</p>
-  <p class="footer-note">Use our hashtag on every photo, story and reel!</p>
-</footer>
-
-<button class="music" id="music" type="button" aria-pressed="false"><span class="music-icon" aria-hidden="true">♫</span> <span id="music-label">Play music</span></button>
 </body>
 </html>
