@@ -14,7 +14,7 @@ const celebrations = [
     "time": "10:30 AM onwards",
     "tagline": "Smiles, Blessings &amp; Togetherness",
     "dress": "",
-    "image": "assets/couple-1.webp",
+    "image": "assets/reception-couple.webp",
     "ics": "assets/event-8.ics"
   }
 ];
