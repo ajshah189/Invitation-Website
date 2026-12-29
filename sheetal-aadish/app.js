@@ -6,7 +6,7 @@
 
   /* ---------- details ---------- */
   const WEDDING = new Date('2027-02-02T18:00:00+05:30');
-  const MAP = 'https://share.google/cd1ZnMu3GcMhpcC2V', VENUE = 'ITC Grand, Goa';
+  const MAP = 'https://maps.app.goo.gl/WGLLj5BmtXbxDgRr5', VENUE = 'ITC Grand, Goa';
   const DAYS = [{ date: '1st February', weekday: 'Monday' }, { date: '2nd February', weekday: 'Tuesday' }];
   const EVENTS = [
     { key: 'haldi', day: 0, hour: 15, tag: 'Haldi', name: 'Sooraj Ki Baaho Main', time: '3 PM onwards', about: 'Dipped in Haldi, wrapped in love', alt: 'A haldi mandap of marigolds on the beach' },
