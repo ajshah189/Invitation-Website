@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#f8e3cf">
+<meta name="robots" content="noindex, nofollow">
+<title>Sheetal weds Aadish</title>
+<meta name="description" content="Tap the shell to open your invitation.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Alex+Brush&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sheetal weds Aadish">
+<meta property="og:description" content="Tap the shell to open your invitation.">
+<meta property="og:url" content="https://invitation-website-8os.pages.dev/sheetal-aadish/">
+<meta property="og:image" content="https://invitation-website-8os.pages.dev/sheetal-aadish/assets/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="sealed">
+
+<!-- Opening scene: shell envelope on the beach -->
+<div id="scene">
+  <img class="far" src="assets/beach-far.webp" alt="">
+  <div class="stage">
+    <img class="shore" src="assets/beach.webp" alt="">
+    <p class="to"><span>Dear</span><b id="guest">Family &amp; Friends</b></p>
+    <div class="env" id="envelope">
+      <img class="body" src="assets/env-body.webp" alt="">
+      <div class="env-letter" id="letter"><img src="assets/logo.webp" alt=""></div>
+      <img class="body pocket" src="assets/env-body.webp" alt="">
+      <div class="flap" aria-hidden="true"><img class="flap-out" src="assets/flap-front.webp" alt=""><img class="flap-in" src="assets/flap-back.webp" alt=""></div>
+    </div>
+    <button id="seal" type="button" aria-label="Open the invitation"><img src="assets/shell.webp" alt=""></button>
+    <p class="tap">Tap the shell</p>
+  </div>
+</div>
+
+<div id="petals" aria-hidden="true"></div>
+<button id="music" type="button" aria-label="Play or pause the music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.6 2.6 0 1 1-2.6-2.6A2.6 2.6 0 0 1 9 18Zm10-2a2.6 2.6 0 1 1-2.6-2.6A2.6 2.6 0 0 1 19 16Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+<audio id="song" src="assets/song.mp3" loop preload="none"></audio>
+
+<main id="app" inert>
+
+  <section id="hero" class="bg-dawn">
+    <div class="hero-text">
+      <p class="bless f f1">Shree Vimalnathay Namah<br>Shree Sankheshwar Parshwanathay Namah</p>
+      <p class="dear" id="dear" hidden></p>
+      <p class="lead f f1">With joyous hearts and together with our families,<br>the Shah &amp; Mehta families request your presence<br>to celebrate the union of</p>
+      <h1><span class="name n1">Sheetal</span><span class="kin f f2">D/o. Smt. Meghna &amp; Shri Manoj Mehta<br>GD/o. Smt. Kokilaben Bharatbhai Shantilal Mehta</span><span class="amp f f2">with</span><span class="name n2">Aadish</span><span class="kin f f3">S/o. Smt. Pratibha &amp; Shri Satish Shah<br>GS/o. Smt. Savitaben Parmanandas Bhimji Shah</span></h1>
+      <p class="lead f f3">as we exchange vows and begin our journey together</p>
+    </div>
+    <figure class="hero-photo f f4"><img src="assets/mandap.webp" alt="A flower-covered mandap by the sea"></figure>
+  </section>
+
+  <section id="date" class="bg-paper">
+    <h2 class="rv">Save the date</h2>
+    <p class="sub rv">Rub the picture to reveal the wedding date</p>
+    <div class="scratch rv" id="scratch">
+      <div class="under"><span class="d">2nd February</span><span class="m">Tuesday, 2027</span></div>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <button class="link" id="reveal" type="button">or tap here to reveal it</button>
+    <p class="after" hidden>See you by the sea!</p>
+  </section>
+
+  <section id="count" class="bg-blush">
+    <div class="count-grid">
+      <div class="medal rv"><img src="assets/logo.webp" alt="Sheetal and Aadish’s monogram above a sandcastle" loading="lazy"></div>
+      <div class="count-card rv">
+        <p class="say">Two hearts, one promise,<br>and a lifetime side by side</p>
+        <h2>Shubh Lagna</h2>
+        <p class="when">Tuesday, the second of February</p>
+        <div id="clock" role="timer" aria-label="Countdown"><div><b>–</b><span>Days</span></div><div><b>–</b><span>Hours</span></div><div><b>–</b><span>Mins</span></div><div><b>–</b><span>Secs</span></div></div>
+        <p id="clock-done" hidden>The celebrations have begun!</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="moments" class="bg-paper">
+    <h2 class="rv">Forever Us</h2>
+    <p class="sub rv">A few frames from the days before forever</p>
+    <div class="reel-wrap rv">
+      <button class="arrow prev" type="button" aria-label="Previous photo">‹</button>
+      <div class="reel" id="reel" tabindex="0" aria-label="Photos of Sheetal and Aadish">
+        <figure><img src="assets/photo-1.webp" alt="Resting on a hillside in the sun" loading="lazy"><figcaption>Forever and always</figcaption></figure>
+        <figure><img src="assets/photo-2.webp" alt="Hand in hand in front of an old stone arch" loading="lazy"><figcaption>Love you</figcaption></figure>
+        <figure><img src="assets/photo-3.webp" alt="Laughing over a sketchbook" loading="lazy"><figcaption>My happy place</figcaption></figure>
+        <figure><img src="assets/photo-4.webp" alt="A quiet moment under a tree" loading="lazy"><figcaption>Endlessly falling</figcaption></figure>
+        <figure><img src="assets/photo-5.webp" alt="Together in the falling snow" loading="lazy"><figcaption>My favorite</figcaption></figure>
+      </div>
+      <button class="arrow next" type="button" aria-label="Next photo">›</button>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </section>
+
+  <section id="fest" class="bg-sky">
+    <h2 class="rv">Wedding Festivities</h2>
+    <p class="sub rv">Two days by the sea</p>
+    <div class="fest-grid">
+      <div class="fest-dial">
+        <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+        <div class="dial" id="dial"></div>
+        <div class="chips" id="chips" role="group" aria-label="Choose a celebration"></div>
+        <p class="hint" id="dial-hint">Drag the sun, or tap a celebration</p>
+      </div>
+      <div class="fest-card" id="card" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="venue" class="bg-sage">
+    <h2 class="rv">By the beach, in Goa</h2>
+    <div class="venues one">
+      <article class="venue rv"><img class="pic" src="assets/wedding.webp" alt="A floral mandap on the beach at sunset" loading="lazy"><div class="info"><h3>ITC Grand, Goa</h3><p>1 &amp; 2 February 2027</p><a class="btn g" href="https://share.google/cd1ZnMu3GcMhpcC2V" target="_blank" rel="noopener">Get directions</a></div></article>
+    </div>
+  </section>
+
+  <section id="close" class="bg-dusk">
+    <img class="close-mono rv" src="assets/logo.webp" alt="" loading="lazy">
+    <p class="say rv">Your love and blessings are all we wish for as we begin this beautiful journey together. We can’t wait to celebrate with you.</p>
+    <p class="with rv">With love,<br><b>the Shah &amp; Mehta families</b></p>
+    <h2 class="rv">Sheetal weds Aadish</h2>
+  </section>
+</main>
+
+<script>window.INVITE={"target": "2027-02-02T18:00:00+05:30", "events": [{"day": "1 Feb|Monday", "date": "Monday, 1 February 2027", "h": 15, "name": "Sooraj Ki Baaho Main", "tag": "Haldi", "time": "3:00 PM onwards", "short": "3:00 PM", "line": "Dipped in haldi, wrapped in love", "alt": "A haldi mandap of marigolds on the beach", "dress": "", "venue": "ITC Grand, Goa", "map": "https://share.google/cd1ZnMu3GcMhpcC2V", "img": "assets/haldi.webp", "style": "assets/haldi-style.webp", "ics": "assets/haldi.ics"}, {"day": "1 Feb|Monday", "date": "Monday, 1 February 2027", "h": 20, "name": "Starlit Symphony", "tag": "Sangeet", "time": "8:00 PM onwards", "short": "8:00 PM", "line": "A night of songs, steps, and a lot of love", "alt": "Chandeliers under a moonlit sky by the sea", "dress": "", "venue": "ITC Grand, Goa", "map": "https://share.google/cd1ZnMu3GcMhpcC2V", "img": "assets/sangeet.webp", "style": "assets/sangeet-style.webp", "ics": "assets/sangeet.ics"}, {"day": "2 Feb|Tuesday", "date": "Tuesday, 2 February 2027", "h": 10, "name": "The Brunch Edit", "tag": "Carnival", "time": "10:00 AM onwards", "short": "10:00 AM", "line": "Cotton candy skies and a pastel carnival waiting for you", "alt": "A pastel pink garden carnival with a fountain", "dress": "", "venue": "ITC Grand, Goa", "map": "https://share.google/cd1ZnMu3GcMhpcC2V", "img": "assets/carnival.webp", "style": "assets/carnival-style.webp", "ics": "assets/carnival.ics"}, {"day": "2 Feb|Tuesday", "date": "Tuesday, 2 February 2027", "h": 16, "name": "Sundowner Wedding", "tag": "Wedding by the beach", "time": "4:00 PM onwards", "short": "4:00 PM", "line": "Chasing sunsets and building a lifetime", "alt": "A floral mandap on the beach at sunset", "dress": "", "venue": "ITC Grand, Goa", "map": "https://share.google/cd1ZnMu3GcMhpcC2V", "img": "assets/wedding.webp", "style": "assets/wedding-style.webp", "ics": "assets/wedding.ics"}]};</script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

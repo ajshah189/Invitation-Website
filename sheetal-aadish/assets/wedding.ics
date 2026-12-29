@@ -1,0 +1,11 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sheetal and Aadish//EN
+BEGIN:VEVENT
+UID:wedding@sheetal-aadish
+DTSTAMP:20261229T000000Z
+DTSTART;TZID=Asia/Kolkata:20270202T160000
+SUMMARY:Wedding by the beach: Sundowner Wedding · Sheetal & Aadish
+LOCATION:ITC Grand\, Goa
+END:VEVENT
+END:VCALENDAR
