@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Abhishek and Riya//EN
+BEGIN:VEVENT
+UID:event-5@abhishek-and-riya
+DTSTAMP:20261215T042756Z
+DTSTART:20270123T140000Z
+DTEND:20270123T170000Z
+SUMMARY:Masquerade Sangeet · Abhishek & Riya
+DESCRIPTION:Masquerade\, Glamour & Groove\nDress Code: Black\, Silver\, Gold & White
+LOCATION:Aayush Resort\, Panvel Bypass Rd\, Shedung\, Maharashtra 410221
+END:VEVENT
+END:VCALENDAR

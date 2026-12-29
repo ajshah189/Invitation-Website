@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Abhishek and Riya//EN
+BEGIN:VEVENT
+UID:event-8@abhishek-and-riya
+DTSTAMP:20261223T050000Z
+DTSTART:20270126T050000Z
+DTEND:20270126T080000Z
+SUMMARY:Wedding Reception · Abhishek & Riya
+LOCATION:Flag's Banquet\, 2nd Floor\, Evershine Mall\, New Link Road\, Malad (W)
+END:VEVENT
+END:VCALENDAR
